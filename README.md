@@ -63,6 +63,6 @@ The correspondence is fictional. The chronological premises for the visit are do
 
 ## Licence and credits
 
-The original software, proofs and editorial material are **source-available for noncommercial use** under [PolyForm Noncommercial 1.0.0](LICENSE). See [NOTICE](NOTICE).
+The original software, proofs and editorial material are available under the [MIT License](LICENSE) as of v0.10.0. **Commercial use is permitted.** Keep the copyright and permission notices in copies or substantial portions of the software. See [NOTICE](NOTICE).
 
 The music is Beethoven’s. The score follows Henry Litolff’s edition, plate 2773, through Hansen Wu’s [OpenScore transcription](https://musescore.com/openscore/scores/5733014) and the [Hauptstimme corpus](https://github.com/MarkGotham/Hauptstimme). The CC0 score, separately licensed research annotations and Joseph Karl Stieler’s 1820 portrait retain their respective terms. See [edition/NOTICE](edition/NOTICE).

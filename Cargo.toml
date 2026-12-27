@@ -1,10 +1,10 @@
 [package]
 name = "beethoven"
-version = "0.9.0"
+version = "0.10.0"
 edition = "2021"
 description = "Beethoven's Ninth in Rust, with 28 proofs in Lean 4"
 repository = "https://github.com/SDFSCSFDSD/Beethoven.rs"
-license = "PolyForm-Noncommercial-1.0.0"
+license = "MIT"
 publish = false
 default-run = "beethoven"
 

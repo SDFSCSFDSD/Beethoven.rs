@@ -63,6 +63,6 @@ Windows 上使用 PowerShell 7 运行 `pwsh -File ./build.ps1`，可依次复核
 
 ## 许可及致谢
 
-本项目原创程序、证明与编校文字按 [PolyForm Noncommercial 1.0.0](LICENSE) 许可，**源码公开，限非商业使用**。另见 [NOTICE](NOTICE)。
+本项目原创程序、证明与编校文字自 v0.10.0 起采用 [MIT 许可证](LICENSE)，**允许商业使用**。复制或分发软件及其实质部分时，请保留版权及许可声明。另见 [NOTICE](NOTICE)。
 
 作品由贝多芬作曲。数字谱据亨利·利托尔夫出版社第 2773 版号总谱，采用 Hansen Wu 的 [OpenScore 转录](https://musescore.com/openscore/scores/5733014)及 [Hauptstimme 资料库](https://github.com/MarkGotham/Hauptstimme)所收分章数据。CC0 乐谱、另行授权的研究标注与施蒂勒 1820 年所绘肖像各循原有许可及权利状态，详见[资料来源](edition/NOTICE)。
