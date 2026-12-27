@@ -1,0 +1,355 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beethoven.rs · 第九交响曲</title>
+<style>
+:root{--paper:#f4efe3;--ink:#242722;--red:#982f20;--muted:#6d6a5f;--rule:#c6bcaa;--teal:#2a5f50;--song:"Songti SC",SimSun,serif;--serif:Georgia,"Times New Roman",var(--song);--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 44% 23%,#fcf8ef,transparent 69%),var(--paper);font:14px/1.65 "Microsoft YaHei",sans-serif;min-height:100vh}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.048;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.9' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
+button,input,select{font:inherit;color:inherit}button{border:none;background:none;padding:0;cursor:pointer}button:hover,a:hover{color:var(--red)}button:focus-visible{outline:2px solid var(--red);outline-offset:4px}a{color:var(--red)}svg{display:block}h1,h2,h3,p{margin:0}input,select{background:transparent;border:1px solid var(--rule);padding:4px 8px}input[type=range]{width:86px;accent-color:var(--red);padding:0}
+main{width:min(1130px,91vw);margin:auto;padding:22px 0 32px}
+header,footer,.flex,.actions,.bar,.byline,.ctrl,.title,.tabs{display:flex;align-items:center;gap:16px}
+header,footer,.between,.title{justify-content:space-between}
+header{padding:0 0 10px;border-bottom:1px solid var(--ink);font:13px var(--serif);letter-spacing:2px}
+header button{font:13px "Microsoft YaHei";letter-spacing:.5px}
+.tag{font:12px var(--mono);letter-spacing:1.4px}.red{color:var(--red)}
+.hero{position:relative;padding:28px 0 25px}
+h1{font:clamp(56px,7.3vw,94px)/1.15 var(--serif);letter-spacing:-.062em}
+h1 i{font-weight:normal;letter-spacing:-.05em;color:var(--red)}
+.byline{margin-top:11px;color:var(--muted);font:italic 19px var(--serif)}
+.byline strong{font:600 22px var(--song);letter-spacing:.12em;color:var(--ink)}
+.hero .tag{font-size:12px}
+.portrait{width:184px;aspect-ratio:1;position:absolute;right:3%;top:50%;transform:translateY(-50%);border-radius:50%;overflow:hidden}
+.portrait-face{position:absolute;inset:0;display:block;border-radius:50%;background:url(data:image/jpeg;base64,__PORTRAIT__) 61% 0%/148% auto no-repeat;animation:turn-portrait 30s linear infinite}
+@keyframes turn-portrait{from{transform:rotate(0turn)}to{transform:rotate(1turn)}}
+.strip{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:12px 0}
+.strip strong{font:600 17px var(--song)}.strip button{font-size:13px}.link{color:var(--red);border-bottom:1px solid #ab6855;line-height:1.5}
+.seal{border:1px solid var(--red);color:var(--red);padding:2px 6px;font:600 13px var(--song);transform:rotate(-3deg);display:inline-block}
+.ok{color:var(--teal)}.small,small{font-size:12px;color:var(--muted)}
+section{margin-top:22px}
+.title h2{font:600 19px var(--song);letter-spacing:2px}
+.title .tag{color:var(--muted);font-size:11px}
+.mov{display:grid;grid-template-columns:48px 245px 1fr 76px 60px;align-items:center;gap:10px;border-bottom:1px solid var(--rule);min-height:70px;padding:6px 0}
+.mov:first-child{border-top:1px solid var(--rule)}#rows{margin-top:10px}
+.rom{font:28px var(--serif);text-align:left;padding-left:5px}.movement{text-align:left}.movement b{display:block;font:italic 18px var(--serif);margin-bottom:3px}.mov.current .rom,.mov.current .movement b{color:var(--red)}
+.plot{width:100%;position:relative;cursor:crosshair;height:51px;overflow:hidden}.plot canvas{width:100%;height:100%;display:block}.cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--red);display:none;pointer-events:none}
+.duration{font:14px var(--mono);text-align:right}.mov .view{font:13px "Microsoft YaHei";color:var(--teal);text-align:right}.mov .view:hover{color:var(--red)}
+.ctrl{margin-top:15px;gap:13px;flex-wrap:wrap}.play{background:var(--ink);color:#fff9e8;display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 18px;min-width:110px}.play:hover{color:white;background:var(--red)}
+.minor{padding:7px 14px;border:1px solid var(--rule);font-size:13px}.minor[aria-pressed=true]{color:var(--red);border-color:var(--red)}.push{margin-left:auto}
+#status{font:13px var(--mono)}.stats{display:flex;align-items:center;gap:9px}
+.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 22px;margin-top:11px}
+.proof{text-align:left;padding:11px 0;border-top:1px solid var(--rule);line-height:1.6;display:flex;gap:10px;align-items:center}.proof b{font:600 16px var(--song)}.proof span{font:italic 20px var(--serif);color:var(--red)}.proof small{display:block;margin-top:3px}.proof i{flex:1;text-align:right;font-style:normal}
+footer{border-top:3px double var(--ink);margin-top:14px;padding-top:11px;color:var(--muted);font-size:12px}
+dialog{background:#faf6ec;color:var(--ink);border:1px solid #9e927e;padding:28px 32px;width:min(820px,94vw);max-height:90vh;box-shadow:0 22px 80px #21160855}
+dialog::backdrop{background:#191a17a1}dialog h2{font:600 24px var(--song);margin:20px 0}dialog p{margin:12px 0;line-height:1.9}dialog .bar{justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:9px}
+.close{font:24px var(--serif);line-height:1}.letter{padding:16px 18px;position:relative}.letter h2{font:italic 33px var(--serif)}.letter p{font:18px/1.85 var(--song);margin:14px 0}.letter .address{border-left:2px solid var(--rule);padding:5px 12px;font:16px/1.5 var(--serif);margin:20px 0}
+.stamp{color:var(--red);border:4px double var(--red);padding:4px 14px;transform:rotate(-9deg);font:600 21px var(--song);letter-spacing:5px;position:absolute;right:22px;bottom:55px;opacity:.88}
+pre{white-space:pre-wrap;word-break:break-word;tab-size:2;font:13px/1.55 var(--mono);padding:15px;background:#ece6d9;max-height:39vh;overflow:auto}
+details{padding:10px 0;border-bottom:1px solid var(--rule)}summary{cursor:pointer}summary:hover{color:var(--red)}summary span{font:13px var(--mono);color:var(--teal);margin-right:10px}
+.actions,.tabs{flex-wrap:wrap;gap:10px}.tabs{margin-bottom:14px}.tabs .minor{padding:5px 10px}
+#barNo{width:82px}#parts{max-width:180px}#details plot{height:100px}.detailcanvas{width:100%;height:128px;background:#eee7d8;margin-top:12px}#hint{min-height:20px}.inline{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:950px){.mov{grid-template-columns:36px 192px 1fr 55px 55px}.movement b{font-size:16px}.proofs{grid-template-columns:repeat(2,1fr)}.portrait{width:155px;right:0}.strip{gap:10px}.byline{font-size:16px}}
+@media(max-width:720px){main{width:92vw;padding-top:14px}header{font-size:10px;letter-spacing:1px}.hero{padding:25px 0}.hero .tag{font-size:10px}h1{font-size:clamp(34px,9vw,62px)}.byline{display:block;font-size:14px}.byline strong{font-size:17px;display:block;margin-bottom:3px}.portrait{width:25vw;max-width:130px}.strip,.strip .flex,.title,footer{flex-wrap:wrap;gap:8px}.strip .flex{gap:10px}.strip strong{font-size:15px}.mov{grid-template-columns:30px 1fr 48px 44px;gap:6px;padding-top:12px}.plot{grid-column:1/-1;grid-row:2;height:48px}.proofs{grid-template-columns:1fr}.ctrl{gap:10px}.push{margin:0}dialog{padding:20px 15px}.stamp{right:3px;bottom:5px}.letter{padding:5px}.address{max-width:100%}.movement b{font-size:15px}.rom{font-size:22px}.ctrl input{width:72px}#status{font-size:11px}.stats .small{font-size:11px}.actions{gap:6px}}
+.finding{display:flex;align-items:center;gap:18px}.finding .seal{white-space:nowrap}.finding strong{font:600 16px/1.85 var(--song);display:block}.cross{font:14px/1.5 var(--song);border:none}.fn{color:var(--red);vertical-align:super;font-size:11px}.strip>.ok{white-space:nowrap}.letter .heading{font:600 24px/1.6 var(--song);letter-spacing:.13em;text-align:center;margin:8px 0 18px}.letter .address{font-size:14px}.letter .sign{text-align:right;font:16px/1.75 var(--song);margin:16px 0}.letter .foot{font:14px/1.8 var(--song);color:var(--muted);border-top:1px solid var(--rule);margin:18px 0 0;padding-top:10px}.letter .de{font:18px/1.55 var(--serif)}.letter .ref{font:13px var(--mono);letter-spacing:2px;text-align:center;color:var(--red)}.letter .para{text-indent:2em;text-align:justify;margin:6px 0;font:17px/1.92 var(--song)}.letter .stamp{bottom:auto;top:24px;right:5px;font-size:15px}dialog .letter{padding:10px 12px}dialog .actions .minor{font-size:13px}dialog h2{line-height:1.5}dialog p{letter-spacing:.012em}
+@media(max-width:1000px){.strip{flex-wrap:wrap}.strip>.ok{margin-left:auto}.finding{gap:10px}.finding strong{font-size:15px}.letter .stamp{display:none}}
+@media(max-width:620px){.finding{align-items:start}.letter .heading{font-size:20px}.letter .para{font-size:16px}dialog .letter{padding:6px 0}.seal{margin-top:5px}}
+@media(min-width:960px) and (max-height:940px){main{padding:14px 0 10px}.hero{padding:19px 0}.portrait{width:164px}.mov{min-height:63px}.strip{padding:8px 0}section{margin-top:17px}footer{margin-top:10px}h1{font-size:80px}}
+@media(min-width:960px) and (max-height:810px){.hero{padding:16px 0}.portrait{width:138px}h1{font-size:65px}.mov{min-height:55px}.plot{height:42px}.byline{margin-top:5px}.proofs{margin-top:7px}.ctrl{margin-top:10px}section{margin-top:12px}}
+
+.lang{padding:4px 10px;border:1px solid var(--rule);font:14px Georgia,serif;letter-spacing:0;color:var(--red);white-space:nowrap}
+dialog .lang{margin-left:auto}dialog .bar #dtag{line-height:1.5}
+html:lang(en) body{font-family:Georgia,serif;font-size:15px}
+html:lang(en) .letter .para{font:17px/1.6 Georgia,serif;text-indent:0;text-align:left;margin:12px 0}
+html:lang(en) .letter .sign,html:lang(en) .letter .foot{font-family:Georgia,serif}
+html:lang(en) .finding strong{font:16px/1.48 Georgia,serif}
+html:lang(en) .finding{max-width:760px}
+html:lang(en) .stamp{font:15px Georgia;letter-spacing:1px}
+html:lang(en) .byline strong{letter-spacing:0}
+html:lang(en) .byline>span{display:none}
+html:lang(en) .title h2,html:lang(en) .letter .heading{letter-spacing:0}
+html:lang(en) .small,html:lang(en) small{font-size:13px}
+html:lang(en) .letter .heading{font-family:Georgia,serif}
+html:lang(en) .proof b{font:600 15px Georgia}
+html:lang(en) .letter h2{max-width:90%}
+html:lang(en) .letter .heading{margin-left:auto;margin-right:auto}
+html:lang(en) .bar #dtag{letter-spacing:.6px}
+@media(max-width:720px){header{flex-wrap:wrap;gap:8px}header span{font-size:10px}header button{font-size:12px}.lang{padding:3px 6px;font-size:13px}html:lang(en) .byline strong{max-width:68%;font-size:16px}html:lang(en) .finding{display:block}html:lang(en) .finding .seal{margin-bottom:8px}html:lang(en) .letter .heading{max-width:100%}html:lang(en) .title h2{font-size:17px}html:lang(en) .letter .para{font-size:16px}html:lang(en) .stamp{display:none}footer{gap:12px}footer .push{margin-left:0}}
+html:lang(en) .byline strong,html:lang(en) .title h2,html:lang(en) .cross,html:lang(en) .letter .sign,html:lang(en) .letter .foot,html:lang(en) .seal,html:lang(en) dialog h2{font-family:Georgia,serif}
+html:lang(en) .mov .view{font:14px Georgia;white-space:nowrap}
+@media(max-width:720px){html:lang(en) .mov{grid-template-columns:24px 1fr 48px 53px}html:lang(en) .mov .view{font-size:13px}}
+</style>
+<main>
+<header><span>LUDWIG VAN BEETHOVEN</span><button class="push" onclick="sources()">底本及版本说明　↗</button><button class="lang" onclick="switchLanguage()" aria-label="English / 中文">English</button></header>
+<div class="hero">
+<div class="tag red">OP. 125　 /　 RUST　 ×　 LEAN 4</div>
+<h1>Beethoven<i>.rs</i></h1>
+<div class="byline"><strong>第九交响曲</strong><span>Sinfonie Nr. 9 in d-Moll</span></div>
+<button class="portrait" aria-label="查看原作者往来函件" onclick="letters()"><span class="portrait-face"></span></button>
+</div>
+<div class="strip flex between">
+<div class="finding"><span class="seal">编者按</span><div><strong>遍考本次校订所存往来文献，未见路德维希·范·贝多芬本人对本修订本提出异议的记载。<button class="fn" onclick="letters()">〔一〕</button></strong><button class="link cross" onclick="letters()">参阅《征求原作者意见启事》</button></div></div>
+<button class="ok" onclick="proof(0)">Lean 4　28 项证明通过　↗</button>
+</div>
+<section>
+<div class="title"><h2>全曲总谱</h2><div class="stats"><span class="small">2,222 小节　·　154,066 条谱面记录</span><span class="tag" id="total"></span></div></div>
+<div id="rows"></div>
+<div class="ctrl">
+<button class="play" id="go" onclick="toggle()"></button>
+<button id="mode" class="minor" aria-pressed="false" onclick="parallelMode()">四章并奏</button>
+<span id="status"></span>
+<label class="inline push small">音量<input type="range" id="vol" min="0" max="100" value="64" aria-label="音量"></label>
+<button class="minor" onclick="inspect()">查阅小节</button>
+</div>
+<div class="flex between" style="margin-top:6px"><span id="hint" class="small">横轴为演奏时间，纵轴为实音音高。点按图中任一位置，即自该处起奏。</span><button id="clearSolo" class="link" hidden onclick="solo(-1)">恢复全团</button></div>
+</section>
+<section>
+<div class="title"><h2>形式化证明</h2><button class="link" onclick="proof(0)">查阅全部证明</button></div>
+<div class="proofs">
+<button class="proof" onclick="proof(1)"><span>01</span><div><b>各分谱时值考核</b><small>61,253 个分谱小节，六处短小节</small></div><i>↗</i></button>
+<button class="proof" onclick="proof(7)"><span>02</span><div><b>欢乐主题再现异同考</b><small>大提琴，第四乐章第 93 与 117 小节起</small></div><i>↗</i></button>
+<button class="proof" onclick="fault()"><span>03</span><div><b>校勘一例</b><small>第四乐章第 93 小节，升 F 与 F</small></div><i>↗</i></button>
+</div></section>
+<footer><span>H. Litolff　·　Pl. 2773　 /　 OpenScore　·　CC0</span><button class="push red" onclick="consult()">访贝多芬未果考　↗</button><button onclick="proof(17)">论默许之证据　↗</button></footer>
+</main>
+<dialog id="d"><div class="bar"><span class="tag" id="dtag"></span><button class="lang" onclick="switchLanguage()" aria-label="English / 中文">English</button><button class="close" onclick="closeD()" aria-label="关闭">×</button></div><div id="inside"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), names=__PARTS__,lean=__LEAN__,failure=__FAIL__;
+let en=false;
+try{en=localStorage.getItem('op125.lang')==='en'}catch{}
+const english=__TEXT_EN__, originals=new WeakMap();
+function translate(text){
+ const s=text.trim();
+ if(!en||!s)return text;
+ let out=english[s];
+ if(out===undefined){
+  out=s.replace(/^(\d+) 小节　\/　(\d+) 行分谱$/,'$1 bars　/　$2 parts')
+       .replace(/^\/ (\d+) 小节$/,'/ $1 bars')
+       .replace(/^(\d+\/\d+) 拍　·　实际长度 (\d+)　·　每四分音符 24　·　(\d+) 条记录$/,'$1 time · $2 ticks · 24 per quarter note · $3 entries')
+       .replace(/^单听　/,'Solo · ');
+ }
+ return text.replace(s,()=>out)
+}
+function localize(el){
+ if(!el)return;
+ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+ let n;
+ while(n=w.nextNode()){
+  if(n.parentElement.closest('pre,script,style,.lang,#status'))continue;
+  if(!originals.has(n)) originals.set(n,n.nodeValue);
+  let val=translate(originals.get(n));if(n.nodeValue!==val)n.nodeValue=val
+ }
+ for(const a of el.querySelectorAll('[title],[aria-label]')) for(const key of ['title','aria-label']){
+  let node=a.getAttributeNode(key);if(!node)continue;
+  if(!originals.has(node))originals.set(node,node.value);
+  node.value=translate(originals.get(node))
+ }
+}
+function applyLanguage(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ document.title=en?'Beethoven.rs · Symphony No. 9':'Beethoven.rs · 第九交响曲';
+ document.querySelectorAll('.lang').forEach(b=>b.textContent=en?'中文':'English');
+ localize($('main'));localize(dialog);update();draw();
+}
+function switchLanguage(){
+ const canvas=$('#barsketch'),scroll=dialog.scrollTop;
+ const state=canvas?[+canvas.dataset.idx,+$('#barNo').value,+$('#parts').value]:null;
+ en=!en;try{localStorage.setItem('op125.lang',en?'en':'zh')}catch{}
+ applyLanguage();if(state&&dialog.open){inspect(...state);dialog.scrollTop=scroll}
+}
+
+const wasm=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob('__WASM__'),x=>x.charCodeAt(0)))).exports;
+const sr=32000,roman=['I','II','III','IV'],titles=['Allegro ma non troppo','Molto vivace','Adagio molto e cantabile','Presto · Finale'];
+const sec=f=>f/sr,fmt=t=>Math.floor(t/60).toString().padStart(2,'0')+':'+Math.floor(t%60).toString().padStart(2,'0');
+let tracks=names.map((parts,m)=>{
+ const ptr=wasm.data(m),len=wasm.nbytes(m);
+ const s=new TextDecoder().decode(new Uint8Array(wasm.memory.buffer,ptr,len));
+ let i=0;function take(n=2){let x=parseInt(s.slice(i,i+n),16);i+=n;return x}
+ const bars=[];while(i<s.length){const a=take(),b=take(),ticks=take(),q=take(4),n=take(4),ev=[];
+ for(let j=0;j<n;j++)ev.push([take(),take(),take(),take(),take(),take()]);
+ bars.push({a,b,ticks,q,ev})}
+ let steps=Array.from({length:wasm.steps(m)},(_,j)=>({b:wasm.visit(m,j),t:sec(wasm.start(m,j)),q:wasm.bpm(m,j)}));
+ return{bars,steps,seconds:sec(wasm.end(m)),parts}
+});
+function at(m,t){let a=tracks[m].steps,l=0,h=a.length;while(l+1<h){let k=(l+h)>>1;if(a[k].t<=t)l=k;else h=k}return a[l]}
+function position(m,b){return tracks[m].steps.find(x=>x.b===b).t}
+const rows=$('#rows');
+tracks.forEach((t,m)=>{
+ rows.insertAdjacentHTML('beforeend','<div class="mov" id="row'+m+'"><button class="rom" onclick="jump('+m+',0,true)">'+roman[m]+'</button><button class="movement" onclick="jump('+m+',0,true)"><b>'+titles[m]+'</b><small>'+t.bars.length+' 小节　/　'+t.parts.length+' 行分谱</small></button><div class="plot" title="点选起奏处"><canvas></canvas><span class="cursor"></span></div><div class="duration">'+fmt(t.seconds)+'</div><button class="view" onclick="inspect('+m+',1)">源码 ↗</button></div>');
+ let plot=$('#row'+m+' .plot');
+ function pointed(e){return Math.min(t.seconds-.01,Math.max(0,(e.clientX-plot.getBoundingClientRect().left)/plot.clientWidth*t.seconds))}
+ plot.onclick=e=>jump(m,pointed(e),true);
+ plot.onpointermove=e=>{let time=pointed(e),s=at(m,time);$('#hint').textContent=en?roman[m]+' · bar '+s.b+'  /  '+fmt(time)+'  /  '+s.q+' quarter notes per minute':roman[m]+'　·　第 '+s.b+' 小节　/　'+fmt(time)+'　/　每分钟 '+s.q+' 个四分音符'};
+ plot.onpointerleave=()=>hint()
+});
+function draw(){tracks.forEach((t,m)=>{
+ const c=$('#row'+m+' canvas'),w=c.width=Math.ceil(c.clientWidth*2),h=c.height=116,g=c.getContext('2d');
+ g.fillStyle='#aa997435';for(let j=1;j<5;j++)g.fillRect(0,j*h/5,w,1);
+ for(let s of t.steps){let bar=t.bars[s.b-1],k=2.5/s.q*w/t.seconds;
+ for(let [p,x,d,n,f,v] of bar.ev)if(n&&!(f&64)){
+ g.fillStyle=(m===3&&p>=23&&p<=30)?'#962f21':m===1?'#2a514aa6':'#342b22a0';
+ g.fillRect(s.t*w/t.seconds+x*k, h-5-(n-19)*1.23,Math.max(1.45,d*k),2.6);
+ }}
+})}draw();window.addEventListener('resize',draw);
+$('#total').textContent=fmt(tracks.reduce((s,t)=>s+t.seconds,0));
+
+let m=0,t=0,playing=false,parallel=false,focusPart=-1,ctx,master,bus,zero,nextFrame,timer,epoch=0;
+function soundInit(){
+ if(ctx)return;
+ ctx=new AudioContext({sampleRate:sr});master=ctx.createGain();master.gain.value=$('#vol').value/100;master.connect(ctx.destination);
+ $('#vol').oninput=()=>master.gain.setTargetAtTime($('#vol').value/100,ctx.currentTime,.02)
+}
+function current(){return playing?Math.max(t,ctx.currentTime-zero):t}
+function limit(){return parallel?Math.max(...tracks.map(x=>x.seconds)):tracks[m].seconds}
+function hint(){$('#hint').textContent=focusPart>=0?'单听　'+tracks[m].parts[focusPart]:parallel?'四个乐章同时起奏，谱内各声部的时序保持不变。':'横轴为演奏时间，纵轴为实音音高。点按图中任一位置，即自该处起奏。';$('#clearSolo').hidden=focusPart<0;localize($('#hint'))}
+function label(){
+ $('#go').innerHTML='<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="'+(playing?'M1 1h3v12H1zM8 1h3v12H8z':'M1 1l10 6L1 13Z')+'"/></svg>'+(playing?'暂停':t?'继续':'演奏');
+ $('#mode').setAttribute('aria-pressed',parallel);$('#mode').textContent=parallel?'恢复顺序':'四章并奏';
+ hint();update();localize($(".ctrl"))
+}
+function update(){
+ let now=current();
+ tracks.forEach((track,j)=>{let r=$('#row'+j),on=(parallel||m===j)&&now<track.seconds;r.classList.toggle('current',on);
+ let cur=r.querySelector('.cursor');cur.style.display=on?'block':'none';cur.style.left=100*Math.min(1,now/track.seconds)+'%'});
+ $('#status').textContent=(parallel?'I–IV':roman[m]+(en?' · bar '+at(m,now).b:' · 第 '+at(m,now).b+' 小节'))+'　'+fmt(Math.min(now,limit()))+' / '+fmt(limit());
+}
+function stop(){
+ epoch++;clearInterval(timer);if(playing)t=current();playing=false;
+ if(bus){bus.gain.setTargetAtTime(0,ctx.currentTime,.012);let old=bus;setTimeout(()=>old.disconnect(),100);bus=null}
+ label()
+}
+function pump(){
+ const end=Math.ceil(limit()*sr);
+ if(current()>=limit()){
+  stop();t=0;if(!parallel&&m<3&&focusPart<0){m++;play()}else{if(focusPart<0)m=0;label()}return
+ }
+ while(nextFrame<end && zero+nextFrame/sr<ctx.currentTime+1.5){
+  let n=Math.min(16384,end-nextFrame),buf=ctx.createBuffer(2,n,sr);
+  let ptr=wasm.synth(parallel?15:1<<m,nextFrame,focusPart);
+  const a=new Float32Array(wasm.memory.buffer,ptr,2*n),l=buf.getChannelData(0),r=buf.getChannelData(1);
+  for(let j=0;j<n;j++){l[j]=a[2*j];r[j]=a[2*j+1]}
+  let src=ctx.createBufferSource();src.buffer=buf;src.connect(bus);src.start(zero+nextFrame/sr);nextFrame+=n;
+ }update()
+}
+function play(){
+ soundInit();ctx.resume();if(t>=limit())t=0;
+ playing=true;bus=ctx.createGain();bus.gain.value=0;bus.gain.setTargetAtTime(1,ctx.currentTime,.018);bus.connect(master);
+ for(let [sec,level] of [[.041,.135],[.078,.091],[.121,.05],[.185,.033]]){
+ const delay=ctx.createDelay(),g=ctx.createGain();delay.delayTime.value=sec;g.gain.value=level;
+ bus.connect(delay);delay.connect(g);g.connect(master)}
+ nextFrame=Math.floor(sr*t);zero=ctx.currentTime+.09-t;label();pump();timer=setInterval(pump,110)
+}
+function toggle(){if(playing)stop();else play()}
+function jump(j,when,run,part=-1){stop();m=j;t=when;focusPart=part;parallel=false;if(run)play();else label()}
+function parallelMode(){let run=playing;stop();parallel=!parallel;t=0;m=0;focusPart=-1;if(run)play();else label()}
+function solo(p){let run=playing;stop();focusPart=p;if(run)play();else label()}
+label()
+const dialog=$('#d');function show(tag,content){
+ $('#dtag').textContent=tag;$('#inside').innerHTML=content;localize(dialog);if(!dialog.open)dialog.showModal();dialog.scrollTop=0
+}
+function closeD(){dialog.close()}dialog.onclick=e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeD()}}
+document.onkeydown=e=>{if(e.code==='Space'&&!dialog.open&&!['BUTTON','INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();toggle()}};
+function letters(){
+show('OP. 125　 /　 附录一　 编校往还',`
+<div class="letter">
+<div class="ref">BEETHOVENIANA　·　OP. 125</div>
+<h2 class="heading">征求原作者意见启事</h2>
+<p class="para">《第九交响曲》四个乐章现已全部用 Rust 写定。校至末乐章第九十三小节，编者于大提琴声部有一疑义，未敢径改，特具一函，拟连同校样奉请贝多芬先生审阅。</p>
+<p class="para">先生在维也纳的详细住址，业已查明。<button class="fn" onclick="addressNote()">〔二〕</button>惟所查名录未载先生的电子信箱。编者原拟驱车赴维也纳，当面请益，又因俄乌战事暂缓派车。迄今未能与先生取得联系。</p>
+<p class="para">为此，恳请贝多芬先生见此启事后，主动与本处联系。</p>
+<p class="para">托梦亦可。</p>
+<div class="sign">《第九交响曲》编校处<br>二〇二六年十二月二十八日</div>
+<p class="foot">〔一〕本次校订存函稿一通，未寄。原作者复函零通，均经编者逐件核阅。</p>
+</div>
+<div class="actions"><button class="minor" onclick="draft()">致贝多芬先生函稿</button><button class="minor" onclick="addressNote()">〔二〕住址考</button><button class="link push" onclick="proof(17)">原作者意见考</button><button class="link" onclick="consult()">访函考</button></div>`)
+}
+function consult(){
+ show('OP. 125　 /　 附录三　 访函考',`<div class="letter">
+ <div class="ref">EXCURSUS　·　III</div><h2 class="heading">访贝多芬未果考</h2>
+ <p class="para">启事刊出后，编校处复核原议，发现两处尚可商榷。</p>
+ <p class="para">其一，名录未载先生的电子信箱，原不足据以断定先生没有信箱。先生的卒年倒是有案可稽。先生卒于 1827 年，第一封跨计算机的网络邮件发于 1971 年。故先生纵有以其姓名开立的信箱，亦非生前亲用。此说所据在年代，与名录之详略无涉。</p>
+ <p class="para">其二，启事以俄乌战事说明何以未曾发车，颇易使人误以为一俟道路无阻，先生便可接见编者。为慎重计，今将沿途所费时间一概豁免，准予出发之顷即抵维也纳。复核结果，抵达年份仍较先生卒年晚一百九十九年。</p>
+ <p class="para">至于托梦一节，编校处原拟派员彻夜守候。经复核，已准值班人员就寝。</p>
+ <p class="foot">史料所据　<a target="_blank" rel="noopener" href="https://www.friedhoefewien.at/media/files/2021/wiener%20zentral_374202.pdf#page=4">维也纳中央公墓名录</a>　·　<a target="_blank" rel="noopener" href="https://www.livescience.com/33749-top-25-inventions-changed-world.html">网络邮件史，第 24 节</a><br>本考以史料所载年份为前提。派车、值班及托梦均属本版虚拟的编校事例。</p></div>
+ <div class="actions"><button class="minor" onclick="proof(20)">信箱三证</button><button class="minor" onclick="proof(24)">行程三证</button><button class="minor" onclick="proof(27)">托梦二证</button><button class="link push" onclick="letters()">返回启事</button></div>`)
+}
+function addressNote(){
+ show('OP. 125　 /　 附录一　 注二',`<div class="letter"><div class="ref">WIEN　·　32 A　 /　 29</div><h2>Ludwig van Beethoven</h2>
+ <p>据维也纳市立公墓管理机构所编《中央公墓荣誉墓及历史墓地名录》，先生名下所列地址如下。</p>
+ <div class="address">Wiener Zentralfriedhof<br>Gruppe 32 A, Nr. 29<br>Wien, Österreich</div>
+ <p>维也纳中央公墓，第 32 A 区，第 29 号。</p>
+ <p class="foot">该名录兼载先生生卒年月，未载电子信箱。<a href="https://www.friedhoefewien.at/media/files/2021/wiener%20zentral_374202.pdf#page=4" target="_blank" rel="noopener">原件第 4 页 ↗</a></p></div>
+ <div class="actions"><button class="link" onclick="letters()">返回启事</button><button class="link push" onclick="consult()">访函考</button></div>`)
+}
+function draft(de=false){
+ show('OP. 125　 /　 附录二　 函稿',`<div class="letter"><div class="ref">OP. 125　·　IV　·　TAKT 93</div><div class="stamp">未寄</div>
+ ${de?`<h2>Verehrter Herr van Beethoven,</h2><p class="de">für die Übertragung Ihrer neunten Sinfonie in die Programmiersprache Rust erbitten wir in einer Frage der Lesart Ihre Auskunft.</p><p class="de">In Takt 93 des letzten Satzes beginnen die Violoncelli das Thema der Freude mit einem Fis. Wir haben versuchsweise ein F gesetzt und das Fis der Kontrabässe unverändert gelassen. Die Dauer des Satzes hat sich dadurch nicht verändert.</p><p class="de">Dürfen wir aus diesem Befund schließen, daß Ihnen beide Lesarten gleich lieb sind? Bis zum Eingang Ihrer Antwort behalten wir das Fis bei.</p><p class="de">Mit vorzüglicher Hochachtung<br>Die Herausgeber</p>`:`<h2 class="heading">致贝多芬先生</h2>
+ <p>贝多芬先生大鉴：</p>
+ <p class="para">顷将尊作《第九交响曲》移写为 Rust，有一处存疑，未敢擅改，谨向先生请教。</p>
+ <p class="para">末乐章第九十三小节，大提琴初奏欢乐主题，首音为升 F。编者试将此音改作 F，低音提琴仍照原谱。经仔细测定，改后全章演奏所需时间，与未改以前分毫不差。</p>
+ <p class="para">据此，是否可以认为，两种写法于先生俱无不可？在未得尊复以前，仍当保留原谱之升 F。</p>
+ <div class="sign">专此奉询，敬颂撰安。<br>《第九交响曲》编校处　谨上</div>`}
+ <p class="foot">附校样　IV · 93　　Violoncello　 F♯₃ → F₃　　 Contrabass　 F♯₂<br>编者附记　原拟随函附寄两种奏法的录音。经传记组提醒，改附谱例。</p></div>
+ <div class="actions"><button class="minor" onclick="draft(${!de})">${de?'中文译文':'德文函稿'}</button><button class="link" onclick="letters()">启事</button><button class="link push" onclick="refusal()">查阅 Lean 复核意见</button></div>`)
+}
+const topics=[
+['总谱转写','编译后的 Rust 逐条导出谱面记录，与 MusicXML 导入时保留的基准完全相同。对照包括声部、起点、时值、音高、标记、力度与小节信息。'],
+['第一乐章','20 行分谱，547 小节。各行主声部的音符与休止符恰好铺满每小节。'],
+['第二乐章','23 行分谱，575 小节。第 436、437、506 小节各占 48 个时间单位，相当于两个四分音符。'],
+['第三乐章','20 行分谱，157 小节。换拍时，时值检查随拍号改变。'],
+['第四乐章','36 行分谱，943 小节。第 1、596、657 小节分别占 24、48、72 个时间单位。'],
+['反复与再现','Rust 实际使用的四条小节路线与 Lean 独立写下的顺序完全吻合。第二乐章返始后略过第一结尾及内部反复，转入尾声。'],
+['没有漏掉小节','第二乐章走过 1,416 个小节，覆盖谱面全部 575 小节，没有越界。'],
+['相隔一个八度','从第 93 小节起的 24 小节里，把低音提琴的实音升高八度，逐音对照大提琴。音高、进入时间和时值全部相合。'],
+['相隔两个八度','第 141 至 163 小节的第一小提琴，恰好比第 93 至 115 小节的大提琴高两个八度。'],
+['两处例外','比较第 93 和第 117 小节起的两段大提琴。消除八度差后，24 小节中只有第 4 和第 24 小节不一样。'],
+['第 120 小节','对照第 96 小节。移调后音高相同，前两音从附点四分加八分变成两个四分音符。每个四分音符计 24。'],
+['合唱各声部何时开口','女高音、女低音、男高音、男低音首次记有可见主声部音符的小节依次为 286、258、258、239。独唱另计。'],
+['整体平移','若只挪动开演时间，各音在本乐章内的相对位置、音高和时值均不变。'],
+['四章并奏','把四章的开始时刻都挪到零，按分章顺序列出的音符仍然一模一样。本命题不涉及各章起奏时刻的先后关系。'],
+['所需时间','四章同时开始，最迟结束的那一章所用时间，至多等于四章依次演奏的时间之和。'],
+['音高与演奏时长','取任意一组音符，以最晚的结束时刻计其总长。若只改音高，不改起点与时值，则总长不变。本条正是编校处致函原作者的理论依据。'],
+['时序的反例','同一音符先后两次奏响，或在同一时刻奏响两次。去掉外层时间戳，两份清单相同。保留它，两份清单不同。'],
+['未见原作者本人提出异议之记录','逐件查考本卷所收答复，未见持异议者。书函及托梦，均在检索之列。'],
+['亦未见原作者认可本次校订之记录','同一批材料中，亦无先生首肯本次校订的记载。'],
+['未见异议不足为同意之据','上述两项考察合成一例，足证不能仅凭未见异议，便认定已得作者首肯。'],
+['名录所载与所阙','依维也纳中央公墓名录抄录先生条下的区号、墓号及卒年。区号为 32A，墓号为 29，未录电子信箱。Lean 核对的是本卷所录字段。'],
+['目录学上的反例','设某人有一信箱，名录恰未收录。凡已刊条目仍可一字不错。故名录无讹，未必无阙。'],
+['论本人于生前使用网络电子邮件之可能','即使将先生在世之期宽计至 1827 年年底，距本考所取网络邮件纪元 1971 年，年份仍差 144。后人以先生之名开立的信箱不在此限。'],
+['关于本次派车的批复','依启事所述，将本次派车记为暂缓，故本次未获准发车。这是编校处的决定。沿途公路是否通行，不属本定理所论。'],
+['访期所差之下限','凡不早于本版刊年出发、且抵达不先于出发的行程，抵达年份至少比先生卒年晚 199 年。此处只计公历年份之差。'],
+['准予即日抵达，结果仍同','姑准编者于 2026 年出发，当年即抵维也纳。即使将全程缩至一瞬，亦已错过面谈之期。故准予派车与否，于面谈之成否无涉。'],
+['托梦一节，并无强制之意','电子邮件与面谈均无着落，而本卷尚无托梦之记录。这三项可以同时成立。启事中“亦可”二字，未可改作“须”。'],
+['关于编校处夜间值班之安排','若以入睡为受梦之必要条件，编者中至少须有一人入睡，方有受梦之可能。此处仅论有无合适的收件人，未证明先生必定入梦。']
+];
+const thms=[...lean.matchAll(/^theorem [\s\S]*?(?=^\s*$|^theorem |^def |^end |^--|^structure )/gm)].map(m=>m[0].trim());
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function proof(sel){
+ let body='<h2>全曲校验与证明</h2><p class="small">下列结果来自本版构建时的 Lean 4 实测。点击题名查看证明，双击工程中的 verify.cmd 可重新检验。</p><div class="tabs"><button class="minor" onclick="proof(1)">分谱</button><button class="minor" onclick="proof(7)">主题</button><button class="minor" onclick="proof(12)">并奏</button><button class="minor" onclick="proof(17)">原作者</button><button class="minor" onclick="consult()">访函考</button><button class="minor" onclick="allSource()">完整源码</button></div>';
+ const jumpBars=[null,[0,1],[1,436],[2,1],[3,596],[1,9],[1,547],[3,93],[3,141],[3,117],[3,120],[3,239]];
+ let span=sel===0?[0,topics.length]:sel<7?[0,7]:sel<12?[7,12]:sel<17?[12,17]:sel<20?[17,20]:sel<23?[20,23]:sel<26?[23,26]:[26,topics.length];
+ for(let j=span[0];j<span[1];j++){
+ let [title,info]=topics[j],jb=jumpBars[j];
+ body+='<details '+(j===sel?'open':'')+'><summary><span>✓　'+String(j+1).padStart(2,'0')+'</span>'+title+'</summary><p>'+info+'</p><pre>'+escapeText(thms[j]||'')+'</pre>'+(jb?'<button class="link" onclick="inspect('+jb.join(',')+')">查看对应谱面记录</button>':'')+'</details>'
+ }
+ if(sel>=20)body+='<p><button class="link" onclick="consult()">返回访函考</button></p>';show('LEAN 4　 /　 28 THEOREMS',body)
+}
+function allSource(){show('PROOFS　 /　 NINTH.LEAN','<h2>完整 Lean 源码</h2><pre style="max-height:60vh">'+escapeText(lean)+'</pre><button class="link" onclick="proof(0)">返回证明目录</button>')}
+function fault(){show('OP. 125　 /　 校改申请　 NO. 1','<h2>将升 F 改成 F</h2><p>第四乐章，第 93 小节。把大提琴奏出的《欢乐颂》第一个音降半音，其余 154,065 条记录原样保留。</p><pre>− N(34,  0, 48, Fs3,  0, 50),\n+ N(34,  0, 48,  F3,  0, 50),</pre><p class="small">本条为校验所设之假例，未据以改动正文。</p><div class="actions"><button class="play" onclick="review()">查考原作者意见</button><button class="link" onclick="inspect(3,93)">查看原谱</button></div>')}
+function review(){show('OP. 125　 /　 原作者审阅',`<h2>关于原作者意见的考察</h2><div class="letter"><p class="para">截至本版付梓之日，凡本处所收原作者答复，无论书面、托梦，均已逐一审阅。所见材料中，并无贝多芬先生本人对上述改动提出异议的记载。</p><p class="foot">谨按：未见异议与已蒙首肯，文义有别。编者于此从严。</p></div><div class="actions"><button class="play" onclick="refusal()">查阅 Lean 复核意见</button><button class="link" onclick="draft()">查阅函稿</button><button class="link" onclick="letters()">征求意见启事</button></div>`)}
+function refusal(){show('NEGATIVE TEST　 /　 LEAN 4','<h2 class="red">Lean 谨陈异议四端。</h2><p>改后各声部时值均合，惟与底本不符，且有损大提琴与低音提琴间的八度关系。以此处为据，再校第一小提琴与大提琴先后所奏之主题，又各得一处出入。</p><pre>'+escapeText(failure)+'</pre><p class="small">以上是构建时对改动副本运行 Lean 所得的真实报错，省略本机路径。</p><button class="link" onclick="closeD()">保留原谱</button>')}
+function sources(){show('OP. 125　 /　 EDITION','<h2>底本及版本说明</h2><p>本版所据为布伦瑞克亨利·利托尔夫出版社约 1870 年刊行的第 209 号总谱（版号 2773）。采用 Hansen Wu 为 OpenScore 制作的公版转录，经 Hauptstimme 分章提供。仅提取 CC0 乐谱，不使用演奏录音。</p><p><a target="_blank" rel="noopener" href="https://imslp.org/wiki/Special:ReverseLookup/516488">Litolff 原谱</a>　<a target="_blank" rel="noopener" href="https://musescore.com/openscore/scores/5733014">OpenScore</a>　<a target="_blank" rel="noopener" href="https://fourscoreandmore.org/openscore/orchestra/">四章数据</a>　<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Beethoven_1820.jpg">施蒂勒肖像，1820</a></p><p>Rust 按实音记录，四分音符长 24。合奏由 Rust 合成，合唱使用无词音色。按节拍标记演奏，第二乐章尾声第 547 小节恢复主速度。本次转写未逐项复现自由速度、延长、装饰奏法、连续力度和歌词。</p><p>Lean 对照转录基准，逐分谱检查主声部的时值与全部记录的边界，另查反复路线、指定主题和合唱进入。数据运算使用 native_decide，依赖 Lean 的原生编译器。证明没有覆盖从印刷本到数字谱的每一步、合成音响或程序的所有行为。</p><p class="small">往来函件是本地虚构的审稿情境，未向任何人发送消息。</p>')}
+
+function inspect(j=m,b=null,part=-1){
+ if(b===null)b=at(j,current()).b;
+ const tr=tracks[j];b=Math.max(1,Math.min(tr.bars.length,Math.floor(+b)||1));
+ let bar=tr.bars[b-1], notes=bar.ev.filter(x=>part<0||x[0]===part);
+ let keys=['C','Cs','D','Ds','E','F','Fs','G','Gs','A','As','B'];
+ let text=notes.map(([p,x,d,k,f,v])=>'N('+[p,x,d,k?keys[k%12]+(Math.floor(k/12)-1):'R',f,v].map(n=>String(n).padStart(3)).join(', ')+'),   // '+tr.parts[p]).join('\n');
+ let opts=(a,s)=>a.map((n,i)=>'<option value="'+i+'" '+(i==s?'selected':'')+'>'+n+'</option>').join('');
+ show('RUST　 /　 SRC / SCORE / M'+(j+1)+'.RS','<h2>'+roman[j]+'　'+titles[j]+'</h2><div class="actions"><select aria-label="乐章" onchange="inspect(+this.value,1)">'+opts(roman,j)+'</select><button class="minor" onclick="inspect('+[j,b-1,part]+')">‹</button><input type="number" aria-label="小节" id="barNo" min="1" max="'+tr.bars.length+'" value="'+b+'" onchange="inspect('+j+',this.value,'+part+')"><button class="minor" onclick="inspect('+[j,b+1,part]+')">›</button><span class="small">/ '+tr.bars.length+' 小节</span><select id="parts" aria-label="分谱" onchange="inspect('+j+','+b+',+this.value)"><option value="-1">全部分谱</option>'+opts(tr.parts,part)+'</select></div><canvas class="detailcanvas" id="barsketch" width="1400" height="240"></canvas><p class="small">'+bar.a+'/'+bar.b+' 拍　·　实际长度 '+bar.ticks+'　·　每四分音符 24　·　'+notes.length+' 条记录</p><div class="actions"><button class="play" onclick="closeD();jump('+j+',position('+j+','+b+'),true,'+part+')">'+(part>=0?'单听此分谱':'从此处合奏')+'</button><button class="link" onclick="proof('+(j+1)+')">查验时值</button></div><p class="small">N（分谱序号，起点，时值，实音，记谱标记，力度）　R 表示休止，s 表示升号。</p><pre>'+escapeText(text)+'</pre>');
+ $('#barsketch').dataset.idx=j;let g=$('#barsketch').getContext('2d');g.fillStyle='#d1c7b5';
+ for(let x=0;x<=bar.ticks;x+=24)g.fillRect(x/bar.ticks*1400,0,2,240);
+ for(let [p,x,d,k,f,v] of notes)if(k&&!(f&64)){g.fillStyle=part>=0?'#992e20be':p>=tr.parts.length-5?'#982e20b0':'#2a554c9c';g.fillRect(x/bar.ticks*1400,225-(k-16)*2.45,Math.max(4,d/bar.ticks*1400-3),6)}
+ if(!notes.some(n=>n[3]&&!(n[4]&64))){g.fillStyle='#686356';g.font='32px SimSun';g.fillText(en?'Rest':'休止',660,130)}
+}
+applyLanguage();
+</script></html>

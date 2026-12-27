@@ -1,0 +1,12 @@
+Ninth.lean:17:68: error: Tactic `native_decide` evaluated that the proposition
+  rust1 = src1 ∧ rust2 = src2 ∧ rust3 = src3 ∧ rust4 = src4
+is false
+Ninth.lean:126:63: error: Tactic `native_decide` evaluated that the proposition
+  line 35 93 24 12 = line 34 93 24 0
+is false
+Ninth.lean:127:65: error: Tactic `native_decide` evaluated that the proposition
+  line 34 93 23 24 = line 31 141 23 0
+is false
+Ninth.lean:129:65: error: Tactic `native_decide` evaluated that the proposition
+  changed (line 34 93 24 12) (line 34 117 24 0) = [4, 24]
+is false

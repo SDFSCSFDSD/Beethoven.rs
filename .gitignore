@@ -1,0 +1,16 @@
+/target/
+/Beethoven.html
+/Beethoven.exe
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.trace
+*.zip
+*.log
+*.tmp
+.env*

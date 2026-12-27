@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.hex -text linguist-generated=true
+*.mxl binary
+*.png binary
+*.jpg binary
+src/score/m*.rs linguist-generated=true
